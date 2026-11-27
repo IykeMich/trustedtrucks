@@ -7,6 +7,7 @@ import { AudienceMosaic } from "@/components/sections/AudienceMosaic";
 import { FreightWorkflow } from "@/components/sections/FreightWorkflow";
 import { Stories } from "@/components/sections/Stories";
 import { VideoBand } from "@/components/sections/VideoBand";
+import { ScenicWindow } from "@/components/sections/ScenicWindow";
 import { PlatformDiagram } from "@/components/sections/PlatformDiagram";
 import { Trust } from "@/components/sections/Trust";
 import { Team } from "@/components/sections/Team";
@@ -28,6 +29,7 @@ export default function Home() {
       <FreightWorkflow />
       <VideoBand />
       <Stories />
+      <ScenicWindow />
       <PlatformDiagram />
       <Trust />
       <Team />

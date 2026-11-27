@@ -10,6 +10,7 @@ import hxHub from "@/assets/photos/hx-truck-hub.jpg";
 import hxWarehouse from "@/assets/photos/hx-warehouse-loading.jpg";
 import hxEurope from "@/assets/photos/hx-europe-network.jpg";
 import driverCab from "@/assets/photos/wit-driver-cab.jpg";
+import mountainTruck from "@/assets/photos/pexels-mountain-truck.jpg";
 
 // Asset register (PRD §5). Wikimedia Commons photos: licence read from the Commons API
 // on 27 Nov 2026, downloaded at 1920px so next/image can serve resized AVIF/WebP locally.
@@ -142,5 +143,16 @@ export const photos = {
     licenceUrl: "https://www.womenintrucking.org/blog/unlocking-the-secrets-to-driver-happiness",
     source: "https://www.womenintrucking.org/hubfs/Happy-female-truck-driver-cab-1200x628.jpg",
     placement: "Home · hero slide 2 (mirrored)",
+  },
+  // Pexels licence: free to use, attribution not required. Photographer name not captured (pexels.com page returns 403 to scripts).
+  mountainTruck: {
+    src: mountainTruck,
+    alt: "A white truck with a box trailer on a winding road between pine forests and a mountain, under a bright blue sky",
+    caption: "Truck on a mountain road",
+    author: "Pexels contributor",
+    licence: "Pexels License",
+    licenceUrl: "https://www.pexels.com/license/",
+    source: "https://www.pexels.com/photo/scenic-mountain-drive-with-white-truck-31780877/",
+    placement: "Home · fixed-image window after testimonials",
   },
 } satisfies Record<string, Photo>;

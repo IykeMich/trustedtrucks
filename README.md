@@ -59,6 +59,7 @@ Testimonial portraits are AI-generated faces of people who don't exist as is the
 | Europe network visualisation | HelioTrax, AI-generated | **Permission not confirmed**, demo only | Hero slide 3 |
 | Warehouse loading | HelioTrax, AI-generated | **Permission not confirmed**, demo only | Intro, forwarders, family story |
 | Truck driver with paperwork | Women In Trucking blog ([post](https://www.womenintrucking.org/blog/unlocking-the-secrets-to-driver-happiness)) | **Permission not confirmed**, demo only (likely licensed stock) | Hero slide 2, mirrored |
+| Truck on a mountain road | Pexels contributor ([photo page](https://www.pexels.com/photo/scenic-mountain-drive-with-white-truck-31780877/)) | Pexels License (free, no attribution required); confirm photographer name before launch | Home, fixed-image window |
 | A40 motorway video | Kathinka Engels, Wikimedia Commons | CC BY 3.0 | Video band |
 | Team group photo | AI-generated with Figma AI, fictional people | Generated for this demo | Team |
 | Testimonial portraits (6) | AI-generated with Figma AI, fictional people | Generated for this demo | Testimonials |
