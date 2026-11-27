@@ -24,6 +24,7 @@ export const en = {
     signIn: "Sign in",
     android: "TrustedTrucks for Android",
     language: "Language",
+    toTop: "Back to top",
     country: "Germany",
     slider: { slideOf: "{n} of {total}", goTo: "Go to slide {n}", prev: "Previous slide", next: "Next slide" },
   },

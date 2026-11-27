@@ -4,6 +4,7 @@ import "aos/dist/aos.css";
 import "../globals.css";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { ScrollToTop } from "@/components/ui/ScrollToTop";
 import { Analytics } from "@/components/analytics/Analytics";
 import { JsonLd, organizationLd, websiteLd } from "@/components/seo/JsonLd";
 import { SITE_URL } from "@/content/site";
@@ -60,10 +61,11 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
     <html lang={localeInfo[lang].htmlLang} className={`${manrope.variable} ${barlow.variable} ${plexMono.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col">
         <SiteHeader lang={lang} t={{ ...t.header, nav: t.nav, signIn: t.common.signIn, language: t.common.language }} />
-        <main id="main" className="flex-1">
+        <main id="main" tabIndex={-1} className="flex-1 outline-none">
           {children}
         </main>
         <SiteFooter />
+        <ScrollToTop label={t.common.toTop} />
         <JsonLd data={organizationLd} />
         <JsonLd data={websiteLd} />
         <Analytics />

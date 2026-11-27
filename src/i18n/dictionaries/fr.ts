@@ -17,6 +17,7 @@ export const fr: Dictionary = {
     signIn: "Se connecter",
     android: "TrustedTrucks pour Android",
     language: "Langue",
+    toTop: "Retour en haut",
     country: "Allemagne",
     slider: { slideOf: "{n} sur {total}", goTo: "Aller à la diapositive {n}", prev: "Diapositive précédente", next: "Diapositive suivante" },
   },

@@ -71,7 +71,7 @@ export async function SiteFooter() {
       <p aria-hidden="true" className="select-none overflow-hidden whitespace-nowrap px-[var(--gutter)] text-center font-display text-[min(14vw,15rem)] font-bold uppercase leading-[0.8] text-transparent [-webkit-text-stroke:1px_rgba(205,183,245,0.35)]">
         TrustedTrucks
       </p>
-      <div className="wrap flex flex-col gap-3 border-t border-paper/10 py-6 text-xs text-paper/50 md:flex-row md:items-center md:justify-between">
+      <div className="wrap flex flex-col gap-3 border-t border-paper/10 py-6 pr-20! text-xs text-paper/50 md:flex-row md:items-center md:justify-between">
         <p>{t.footer.legalNote}</p>
         <a href={links.linkedin} {...ext} className="hover:text-paper">
           LinkedIn<span className="sr-only"> {t.common.newTab}</span>
