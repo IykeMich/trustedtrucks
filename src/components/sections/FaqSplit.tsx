@@ -1,14 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Headset, Plus } from "lucide-react";
-import { faqBasics } from "@/content/reference";
-import { photos } from "@/content/media";
 import { links } from "@/content/site";
+import { getI18n } from "@/i18n/server";
 import { SmoothDetails } from "@/components/ui/SmoothDetails";
 
-const picks = [0, 3, 6, 7, 8, 5].map((i) => faqBasics[i]);
+const PICKS = [0, 3, 6, 7, 8, 5]; // indexes into faq.basics
 
-export function FaqSplit() {
+export async function FaqSplit() {
+  const { t: d, photos, href } = await getI18n();
+  const t = d.faqSplit;
+  const picks = PICKS.map((i) => d.faq.basics[i]);
   return (
     <section aria-labelledby="faq-title" className="bg-paper py-24 md:py-32">
       <div className="wrap grid gap-14 lg:grid-cols-12">
@@ -21,7 +23,7 @@ export function FaqSplit() {
               <Headset size={26} aria-hidden="true" />
             </span>
             <span>
-              <span className="block text-sm font-semibold">Still have questions?</span>
+              <span className="block text-sm font-semibold">{t.still}</span>
               <a href={`mailto:${links.supportEmail}`} data-track="contact_click" data-track-location="faq" className="font-display text-xl font-bold underline-offset-4 hover:underline">
                 {links.supportEmail}
               </a>
@@ -31,8 +33,8 @@ export function FaqSplit() {
 
         <div className="lg:col-span-7">
           <div data-aos="fade-up">
-            <p className="font-display text-lg font-semibold uppercase tracking-[0.12em] text-violet-ink">Questions</p>
-            <h2 id="faq-title" className="h2 mt-5">The details matter.</h2>
+            <p className="font-display text-lg font-semibold uppercase tracking-[0.12em] text-violet-ink">{t.kicker}</p>
+            <h2 id="faq-title" className="h2 mt-5">{t.title}</h2>
           </div>
           <div className="mt-10 border-t-2 border-ink">
             {picks.map((f, i) => (
@@ -51,8 +53,8 @@ export function FaqSplit() {
               </div>
             ))}
           </div>
-          <Link href="/faq" className="link-arrow mt-8">
-            See all 25 questions
+          <Link href={href("/faq")} className="link-arrow mt-8">
+            {t.all}
           </Link>
         </div>
       </div>

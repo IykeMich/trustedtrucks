@@ -5,22 +5,26 @@ import Image from "next/image";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Truck } from "lucide-react";
 import { Kicker } from "@/components/ui/Kicker";
 import { Credit } from "@/components/media/Photo";
-import { photos, type Photo } from "@/content/media";
-import { workflow } from "@/content/home";
+import { localPhotos, type PhotoKey, type PhotoText } from "@/content/media";
 import { links } from "@/content/site";
+import type { Dictionary } from "@/i18n/dictionaries/en";
 import { track } from "@/lib/analytics";
 
 // One scene per stage: the background crossfades as the load moves along the road.
-const scenes: Record<string, { photo: Photo; pos: string }> = {
-  discover: { photo: photos.rotterdamSunset, pos: "50% 55%" },
-  quote: { photo: photos.hxHub, pos: "70% 50%" },
-  agree: { photo: photos.stacks, pos: "50% 50%" },
-  execute: { photo: photos.hxSunrise, pos: "60% 55%" },
-  verify: { photo: photos.hxWarehouse, pos: "60% 50%" },
-  settle: { photo: photos.brenner, pos: "60% 60%" },
+// Keyed by the stage ids in `workflow.stages`.
+const sceneArt: Record<string, { photo: PhotoKey; pos: string }> = {
+  discover: { photo: "rotterdamSunset", pos: "50% 55%" },
+  quote: { photo: "hxHub", pos: "70% 50%" },
+  agree: { photo: "stacks", pos: "50% 50%" },
+  execute: { photo: "hxSunrise", pos: "60% 55%" },
+  verify: { photo: "hxWarehouse", pos: "60% 50%" },
+  settle: { photo: "brenner", pos: "60% 60%" },
 };
 
-export function FreightWorkflow() {
+export function FreightWorkflow({ t, photoText, photoLabel }: { t: Dictionary["workflow"]; photoText: Record<PhotoKey, PhotoText>; photoLabel: string }) {
+  const photos = localPhotos(photoText);
+  const scenes = Object.fromEntries(Object.entries(sceneArt).map(([id, s]) => [id, { photo: photos[s.photo], pos: s.pos }]));
+  const workflow = t.stages;
   const [index, setIndex] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const stage = workflow[index];
@@ -60,13 +64,10 @@ export function FreightWorkflow() {
       <div className="wrap">
         <div data-aos="fade-up" className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <Kicker n="03" className="text-lav">How it works</Kicker>
-            <h2 id="workflow-title" className="h2 mt-6">Follow one load from request to reconciliation.</h2>
+            <Kicker n="03" className="text-lav">{t.kicker}</Kicker>
+            <h2 id="workflow-title" className="h2 mt-6">{t.title}</h2>
           </div>
-          <p className="self-end text-[0.98rem] leading-relaxed text-paper/70 lg:col-span-4 lg:col-start-9">
-            Six moments from the TrustedTrucks lifecycle. Choose a stage to see who is involved, what happens and what
-            it changes for the business.
-          </p>
+          <p className="self-end text-[0.98rem] leading-relaxed text-paper/70 lg:col-span-4 lg:col-start-9">{t.intro}</p>
         </div>
 
         {/* Route line: the tabs sit on it; the amber dot marks where the load is. */}
@@ -82,7 +83,7 @@ export function FreightWorkflow() {
           >
             <Truck size={30} strokeWidth={2.2} />
           </div>
-          <div role="tablist" aria-label="Freight workflow stages" className="relative grid grid-cols-6" onKeyDown={onKey}>
+          <div role="tablist" aria-label={t.tablist} className="relative grid grid-cols-6" onKeyDown={onKey}>
             {workflow.map((s, i) => {
               const selected = i === index;
               const done = i < index;
@@ -128,7 +129,7 @@ export function FreightWorkflow() {
 
             <dl className="mt-9 grid gap-8 border-t border-paper/15 pt-7 sm:grid-cols-2">
               <div>
-                <dt className="eyebrow text-mut-dark">Who is involved</dt>
+                <dt className="eyebrow text-mut-dark">{t.who}</dt>
                 <dd className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[0.98rem]">
                   {stage.participants.map((p, i) => (
                     <span key={p}>
@@ -139,7 +140,7 @@ export function FreightWorkflow() {
                 </dd>
               </div>
               <div>
-                <dt className="eyebrow text-mut-dark">What it changes</dt>
+                <dt className="eyebrow text-mut-dark">{t.changes}</dt>
                 <dd className="mt-3 text-[0.98rem] leading-relaxed text-amber">{stage.outcome}</dd>
               </div>
             </dl>
@@ -147,27 +148,27 @@ export function FreightWorkflow() {
             <div className="mt-10 flex items-center gap-3">
               <button type="button" onClick={() => select(index - 1)} disabled={index === 0} className="btn btn-line !px-4 text-paper disabled:opacity-30">
                 <ArrowLeft size={16} aria-hidden="true" />
-                <span className="sr-only">Previous stage</span>
+                <span className="sr-only">{t.prev}</span>
               </button>
               <button type="button" onClick={() => select(index + 1)} disabled={index === last} className="btn btn-line text-paper disabled:opacity-30">
-                Next stage <ArrowRight size={16} aria-hidden="true" />
+                {t.next} <ArrowRight size={16} aria-hidden="true" />
               </button>
             </div>
           </div>
 
           {/* The shared record fills in as the load moves. */}
-          <aside data-aos="fade-left" data-aos-delay="350" aria-label="Shared shipment record, illustrative" className="lg:col-span-5">
+          <aside data-aos="fade-left" data-aos-delay="350" aria-label={t.recordLabel} className="lg:col-span-5">
             <div className="border-t-4 border-amber bg-paper text-ink">
               <div className="flex items-center justify-between border-b border-ink/10 px-5 py-4">
                 <p className="font-mono text-sm">TT / 00241</p>
-                <p className="eyebrow text-mut">Illustrative · not live</p>
+                <p className="eyebrow text-mut">{t.illustrative}</p>
               </div>
               <div className="grid grid-cols-2 border-b border-ink/10 px-5 py-4 font-mono text-xs">
                 <p>
-                  <span className="block text-mut">ORIGIN</span>Rotterdam, NL
+                  <span className="block uppercase text-mut">{t.origin}</span>{t.originCity}
                 </p>
                 <p>
-                  <span className="block text-mut">DESTINATION</span>Berlin, DE
+                  <span className="block uppercase text-mut">{t.destination}</span>{t.destinationCity}
                 </p>
               </div>
               <ol className="px-5 py-3">
@@ -181,7 +182,7 @@ export function FreightWorkflow() {
                       aria-hidden="true"
                     />
                     <span className="flex-1">{s.record}</span>
-                    <span className="sr-only">{i < index ? "(recorded)" : i === index ? "(current)" : "(not yet)"}</span>
+                    <span className="sr-only">{i < index ? t.recorded : i === index ? t.current : t.notYet}</span>
                   </li>
                 ))}
               </ol>
@@ -194,9 +195,9 @@ export function FreightWorkflow() {
               data-track-location="workflow"
               className="link-arrow mt-6 text-lav"
             >
-              Rehearse the full lifecycle in the official simulators <ArrowUpRight size={16} aria-hidden="true" />
+              {t.simulators} <ArrowUpRight size={16} aria-hidden="true" />
             </a>
-            <Credit photo={scenes[stage.id].photo} className="mt-6 text-paper/45" />
+            <Credit photo={scenes[stage.id].photo} label={photoLabel} className="mt-6 text-paper/45" />
           </aside>
         </div>
       </div>

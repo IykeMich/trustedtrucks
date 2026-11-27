@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
 import { links } from "@/content/site";
+import type { Dictionary } from "@/i18n/dictionaries/en";
 
 // Full-bleed background video of real motorway freight (A40, Ruhr area; Kathinka Engels, CC BY 3.0, Wikimedia Commons).
 // Loads only near the viewport, pauses off-screen, never autoplays under reduced motion or Save-Data.
-export function VideoBand() {
+export function VideoBand({ t }: { t: Dictionary["video"] }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [load, setLoad] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -71,37 +72,33 @@ export function VideoBand() {
       <div className="wrap grid gap-12 py-24 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-7">
           <p data-aos="fade-up" className="font-display text-lg font-semibold uppercase tracking-[0.12em] text-amber">
-            A smaller footprint starts with a fuller truck
+            {t.kicker}
           </p>
           <h2 id="video-title" data-aos="fade-up" data-aos-delay="100" className="display mt-5 max-w-[12ch]">
-            Every kilometre should count.
+            {t.title}
           </h2>
           <p data-aos="fade-up" data-aos-delay="250" className="lead mt-6 max-w-xl text-paper/85">
-            An empty return is a missed connection. Backhaul matching brings available capacity and nearby freight
-            together, making better use of the journeys already happening.
+            {t.body}
           </p>
           <div data-aos="fade-up" data-aos-delay="350" className="mt-9 flex flex-wrap items-center gap-4">
             <a href={links.backhaulSimulator} target="_blank" rel="noopener noreferrer" data-track="simulator_click" data-track-location="video" className="btn btn-amber">
-              Try the backhaul simulator <ArrowUpRight size={18} aria-hidden="true" />
+              {t.cta} <ArrowUpRight size={18} aria-hidden="true" />
             </a>
-            <button type="button" onClick={toggle} className="btn btn-line text-paper" aria-label={playing ? "Pause background video" : "Play background video"}>
+            <button type="button" onClick={toggle} className="btn btn-line text-paper" aria-label={playing ? t.pauseLabel : t.playLabel}>
               {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
-              {playing ? "Pause video" : "Play video"}
+              {playing ? t.pause : t.play}
             </button>
           </div>
         </div>
 
         <div data-aos="fade-left" data-aos-delay="300" className="border-l-4 border-amber bg-night/70 p-7 backdrop-blur-sm lg:col-span-4 lg:col-start-9">
-          <p className="font-display text-[clamp(3.5rem,2.5rem+3vw,5.5rem)] font-bold leading-none text-amber">20–30%</p>
-          <p className="mt-3 text-paper/85">
-            of heavy goods vehicle kilometres in European road freight are driven empty, according to the TrustedTrucks
-            backhaul requirements analysis.
-          </p>
+          <p className="font-display text-[clamp(3.5rem,2.5rem+3vw,5.5rem)] font-bold leading-none text-amber">{t.stat}</p>
+          <p className="mt-3 text-paper/85">{t.statBody}</p>
         </div>
       </div>
 
       <p className="absolute bottom-4 right-[var(--gutter)] text-[0.7rem] text-paper/50">
-        Video: A40 motorway, Ruhr area ·{" "}
+        {t.credit} ·{" "}
         <a href="https://commons.wikimedia.org/wiki/File:Motorway_A40_-_on_bridge_above_the_traffic.webm" target="_blank" rel="noopener noreferrer" className="underline">
           Kathinka Engels
         </a>

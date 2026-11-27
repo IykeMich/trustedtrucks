@@ -27,16 +27,16 @@ export const company = {
   street: "Ulmenallee 16",
   postcode: "14050",
   city: "Berlin",
-  country: "Germany",
   register: "Amtsgericht Berlin-Charlottenburg, HRB 188657",
 } as const;
 
+// Labels are translated: `nav` in src/i18n/dictionaries/en.ts. Hrefs are unprefixed; components add the locale.
 export const nav = [
-  { href: "/network", label: "The Network" },
-  { href: "/how-it-works", label: "How It Works" },
-  { href: "/platform", label: "Platform" },
-  { href: "/about", label: "About" },
-  { href: "/insights", label: "Insights" },
+  { href: "/network", key: "network" },
+  { href: "/how-it-works", key: "howItWorks" },
+  { href: "/platform", key: "platform" },
+  { href: "/about", key: "about" },
+  { href: "/insights", key: "insights" },
 ] as const;
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";

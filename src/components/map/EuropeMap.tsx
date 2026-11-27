@@ -11,6 +11,7 @@ const palette = {
 // Decorative/explanatory map. Corridors are illustrative, never live tracking; callers must say so in visible text.
 export function EuropeMap({
   variant,
+  names,
   active,
   className = "",
   labels = true,
@@ -18,6 +19,8 @@ export function EuropeMap({
   fade = "radial-gradient(ellipse 72% 72% at 50% 50%, #000 52%, transparent 100%)",
 }: {
   variant: Variant;
+  /** City labels in the current language. */
+  names: Record<CityId, string>;
   active?: string;
   className?: string;
   labels?: boolean;
@@ -83,7 +86,7 @@ export function EuropeMap({
                   fill={c.label}
                   style={{ font: "600 15px var(--font-manrope), sans-serif", letterSpacing: "0.1em" }}
                 >
-                  {city.name.toUpperCase()}
+                  {names[id].toUpperCase()}
                 </text>
               )}
             </g>

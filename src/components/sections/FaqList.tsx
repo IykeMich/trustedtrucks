@@ -1,10 +1,10 @@
 import { Plus } from "lucide-react";
-import type { Faq } from "@/content/reference";
+type Faq = { q: string; a: string };
 
 // Native <details>: keyboard-operable and screen-reader friendly with zero JavaScript.
 export function FaqList({ items, start = 1 }: { items: Faq[]; start?: number }) {
   return (
-    <div className="border-t border-ink/15">
+    <div className="border-t border-ink/15 break-words">
       {items.map((f, i) => (
         <details key={f.q} className="group border-b border-ink/15">
           <summary className="grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-3 py-6">

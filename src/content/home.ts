@@ -1,5 +1,6 @@
 // Homepage narrative. Capability statements paraphrase https://www.trustedtrucks.com/ (sections 01–15) and /faq;
 // anything not on the official site is marked as illustrative where it is rendered.
+// NOTE: nothing below is currently rendered. The live homepage text is in src/i18n/dictionaries/en.ts.
 
 export const problemMoments = [
   { time: "Tue 09:12", text: "The rate is agreed on a phone call. The terms live in one person’s inbox." },
@@ -15,88 +16,12 @@ export const structuralGap = [
   ["They cut the emissions,", "but cannot account for them."],
 ] as const;
 
-export const recordObjects = ["Request", "Agreement", "Journey", "Proof of delivery", "Invoice"] as const;
-
 export const layers = [
   { name: "Freight", outcome: "Move freight", body: "Find work, quote on structured requests and execute against a clear agreement." },
   { name: "Trust", outcome: "Reduce risk", body: "Exceptions, claims and disputes keep their own states and evidence, instead of collapsing into one ‘delivered’ flag." },
   { name: "Finance", outcome: "Get paid faster", body: "Delivery acceptance flows into entitlement, invoice, approval and payment." },
   { name: "Carbon", outcome: "Manage carbon", body: "Activity data and methodology stay attached, so a footprint can be accounted for." },
 ] as const;
-
-export type Stage = {
-  id: string;
-  verb: string;
-  title: string;
-  body: string;
-  participants: string[];
-  outcome: string;
-  phase: string;
-  record: string;
-};
-
-export const workflow: Stage[] = [
-  {
-    id: "discover",
-    verb: "Discover",
-    title: "Describe the load once.",
-    body: "The shipper or forwarder sets out route, stops, cargo, required capabilities and vehicle class as one structured request for quotation. Road freight (FTL, LTL, part load and groupage) is the most complete workflow today.",
-    participants: ["Shipper", "Forwarder"],
-    outcome: "Carriers see the same facts, so their quotes can be compared on equal terms.",
-    phase: "Phase I · stages 11–25",
-    record: "Request for quotation published",
-  },
-  {
-    id: "quote",
-    verb: "Quote",
-    title: "Qualified carriers quote against the same request.",
-    body: "Carriers respond to the structured record rather than to an email thread. Comparing offers means comparing like with like, and the award carries straight into the agreement.",
-    participants: ["Carrier", "Forwarder", "Shipper"],
-    outcome: "Less back-and-forth before a decision, and nothing re-typed once one is made.",
-    phase: "Phase I · stages 11–25",
-    record: "Quotations received and compared",
-  },
-  {
-    id: "agree",
-    verb: "Agree",
-    title: "The award becomes the transport agreement.",
-    body: "Carrier and terms are confirmed. Finance, insurance and document-sharing permissions are bound to that agreement, not granted to everyone by default.",
-    participants: ["Shipper or Forwarder", "Carrier", "Insurer · where applicable"],
-    outcome: "Everyone works to one set of terms, and access follows the contract.",
-    phase: "Phase I · stages 11–25",
-    record: "Transport agreement executed",
-  },
-  {
-    id: "execute",
-    verb: "Execute",
-    title: "Movement stays in context.",
-    body: "Pickup, transit, border crossings and exceptions attach to the same journey. Location and cargo-condition observations sit beside the route. Observations inform the record; they do not decide acceptance on their own.",
-    participants: ["Carrier", "Driver", "Forwarder", "Customs broker · cross-border"],
-    outcome: "When something goes wrong, the people dealing with it can see what happened.",
-    phase: "Phase III · stages 36–55",
-    record: "Picked up · in transit · exception noted",
-  },
-  {
-    id: "verify",
-    verb: "Verify",
-    title: "Arrival needs an answer.",
-    body: "Delivery evidence (signatures, documents, electronic proof of delivery) is captured against the shipment. The authorised counterparty decides acceptance under the agreement. Rejection, redelivery and dispute keep their own states.",
-    participants: ["Driver", "Consignee", "Shipper"],
-    outcome: "‘Delivered’ and ‘accepted’ are recorded as separate facts.",
-    phase: "Phase IV · stages 56–65",
-    record: "Proof of delivery · accepted under contract",
-  },
-  {
-    id: "settle",
-    verb: "Settle",
-    title: "Delivered is not paid. Close the loop.",
-    body: "Accepted evidence feeds the entitlement; the invoice is built and audited against it, approved through the company’s own signing route, and paid in currency through banking rails. Payment, bank confirmation and reconciliation remain distinct events.",
-    participants: ["Carrier", "Shipper finance", "Factoring provider · optional"],
-    outcome: "A shorter distance between arriving and being paid.",
-    phase: "Phases VI–VIII · stages 71–97",
-    record: "Invoice audited · approved · reconciled",
-  },
-];
 
 export type AudienceId = "shippers" | "carriers" | "forwarders" | "partners";
 export const audiences: {
@@ -179,8 +104,3 @@ export const reasons = [
   { title: "The platform is not your competitor", body: "The operator runs the infrastructure and nothing else. It does not ship freight, run trucks, broker loads or bid on requests.", tag: "Neutrality" },
 ] as const;
 
-export const corridorNotes: Record<string, { lane: string; story: string }> = {
-  "rotterdam-berlin": { lane: "NL → DE · general freight", story: "Port to distribution centre." },
-  "hamburg-munich": { lane: "DE → DE · north–south", story: "A domestic trunk route linking a North Sea port with southern Germany." },
-  "lyon-milan": { lane: "FR → IT · cross-border", story: "An Alpine crossing, where customs and transit context join the same journey." },
-};

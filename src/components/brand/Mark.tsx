@@ -15,7 +15,7 @@ export function Wordmark({ className = "" }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <Mark />
-      <span className="text-[0.95rem] font-semibold tracking-[0.16em]">
+      <span className="text-[0.95rem] font-semibold tracking-[0.16em] max-[399px]:tracking-[0.1em]">
         TRUSTEDTRUCKS<sup className="ml-0.5 text-[0.55em] font-normal tracking-normal">®</sup>
       </span>
     </span>

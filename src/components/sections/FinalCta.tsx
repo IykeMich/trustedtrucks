@@ -1,9 +1,11 @@
 import { ArrowUpRight } from "lucide-react";
 import { Photo, Credit } from "@/components/media/Photo";
-import { photos } from "@/content/media";
 import { links } from "@/content/site";
+import { getI18n } from "@/i18n/server";
 
-export function FinalCta() {
+export async function FinalCta() {
+  const { t: d, photos } = await getI18n();
+  const t = d.finalCta;
   return (
     <section aria-labelledby="final-title" className="on-dark relative isolate overflow-hidden bg-night text-paper">
       <div className="absolute inset-0 -z-10">
@@ -13,28 +15,28 @@ export function FinalCta() {
         <div className="absolute inset-0 bg-[linear-gradient(105deg,rgba(17,14,24,0.9)_0%,rgba(17,14,24,0.62)_40%,rgba(30,22,48,0.12)_72%,rgba(17,14,24,0.05)_100%)]" />
       </div>
       <div className="wrap flex min-h-[92svh] flex-col pb-8 pt-28 md:pt-36">
-        <p className="font-display text-lg font-semibold uppercase tracking-[0.12em] text-amber">The road ahead</p>
+        <p className="font-display text-lg font-semibold uppercase tracking-[0.12em] text-amber">{t.kicker}</p>
         <h2 id="final-title" data-aos="fade-up" className="display mt-6 max-w-[16ch] text-[clamp(2.6rem,1.2rem+4vw,5.4rem)]">
-          The next chapter of European freight is connected.
+          {t.title}
         </h2>
         <div data-aos="fade-up" data-aos-delay="200" className="mt-10 flex flex-wrap items-center gap-3">
           <a href={links.join} target="_blank" rel="noopener noreferrer" data-track="join_network_click" data-track-location="final" className="btn btn-amber">
-            Join the TrustedTrucks network <ArrowUpRight size={18} aria-hidden="true" />
+            {t.join} <ArrowUpRight size={18} aria-hidden="true" />
           </a>
           <a href={links.signIn} target="_blank" rel="noopener noreferrer" className="btn btn-line text-paper">
-            Already connected? Sign in
+            {t.signIn}
           </a>
         </div>
         <div className="mt-auto flex flex-col gap-4 pt-16 sm:flex-row sm:items-end sm:justify-between">
           <div className="flex flex-wrap gap-x-8 gap-y-3 text-[0.95rem]">
             <a href={links.simulators} target="_blank" rel="noopener noreferrer" data-track="simulator_click" data-track-location="final" className="link-arrow">
-              Try the simulators first <ArrowUpRight size={15} aria-hidden="true" />
+              {t.simulators} <ArrowUpRight size={15} aria-hidden="true" />
             </a>
             <a href={links.android} target="_blank" rel="noopener noreferrer" data-track="app_download_click" data-track-location="final" className="link-arrow">
-              TrustedTrucks for Android <ArrowUpRight size={15} aria-hidden="true" />
+              {d.common.android} <ArrowUpRight size={15} aria-hidden="true" />
             </a>
           </div>
-          <Credit photo={photos.brenner} className="text-paper/60 sm:max-w-xs sm:text-right" />
+          <Credit photo={photos.brenner} label={d.common.photo} className="text-paper/60 sm:max-w-xs sm:text-right" />
         </div>
       </div>
     </section>

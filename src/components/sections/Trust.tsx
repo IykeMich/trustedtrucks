@@ -1,16 +1,15 @@
 import Image from "next/image";
 import { FileText, ShieldCheck, Archive, Landmark, Lock, Ban, Gavel, Download } from "lucide-react";
-import { principles } from "@/content/reference";
-import { photos } from "@/content/media";
+import { rich } from "@/i18n/format";
+import { getI18n } from "@/i18n/server";
 
-const evidence = [
-  { icon: FileText, name: "Working record", body: "Drafts and submissions can evolve." },
-  { icon: ShieldCheck, name: "Authorised promotion", body: "Admissibility and scope are evaluated." },
-  { icon: Archive, name: "Retained evidence", body: "History and cryptographic commitments are preserved." },
-];
+const eIcons = [FileText, ShieldCheck, Archive];
 const pIcons = [Landmark, Lock, Ban, Gavel, Download];
 
-export function Trust() {
+export async function Trust() {
+  const { t: d, photos } = await getI18n();
+  const t = d.trust;
+  const evidence = t.evidence.map((e, i) => ({ ...e, icon: eIcons[i] }));
   return (
     <section aria-labelledby="trust-title" className="on-dark relative isolate overflow-hidden text-paper">
       <Image src={photos.stacks.src} alt="" fill sizes="100vw" placeholder="blur" className="-z-10 object-cover" />
@@ -18,18 +17,15 @@ export function Trust() {
 
       <div className="wrap grid gap-14 py-24 md:py-32 lg:grid-cols-12">
         <div data-aos="fade-right" className="lg:col-span-6">
-          <p className="font-display text-lg font-semibold uppercase tracking-[0.12em] text-amber">Trust and transparency</p>
+          <p className="font-display text-lg font-semibold uppercase tracking-[0.12em] text-amber">{t.kicker}</p>
           <h2 id="trust-title" className="h2 mt-5">
-            Trust isn’t a promise. <span className="text-amber">It’s a shared record.</span>
+            {rich(t.title, {}, (x) => <span className="text-amber">{x}</span>)}
           </h2>
-          <p className="lead mt-6 max-w-xl text-paper/80">
-            Your data is shared by contract and purpose, not by default, and you can export all of it and take your record
-            with you. A signal is an observation; acceptance is a decision. ‘Delivered’ never quietly decides everything.
-          </p>
+          <p className="lead mt-6 max-w-xl text-paper/80">{t.body}</p>
         </div>
 
         <div data-aos="fade-left" data-aos-delay="200" className="bg-paper p-8 text-ink shadow-2xl lg:col-span-5 lg:col-start-8">
-          <p className="font-display text-2xl font-semibold">How a document becomes evidence</p>
+          <p className="font-display text-2xl font-semibold">{t.evidenceTitle}</p>
           <ol className="mt-6 space-y-1">
             {evidence.map((e, i) => (
               <li key={e.name} className="relative flex gap-5 pb-6 last:pb-0">
@@ -47,9 +43,9 @@ export function Trust() {
         </div>
 
         <div className="border-t border-paper/20 pt-10 lg:col-span-12">
-          <p className="font-display text-lg font-semibold uppercase tracking-[0.12em] text-amber">Five principles</p>
+          <p className="font-display text-lg font-semibold uppercase tracking-[0.12em] text-amber">{t.principlesTitle}</p>
           <ul className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-5">
-            {principles.map((p, i) => {
+            {d.principles.map((p, i) => {
               const Icon = pIcons[i];
               return (
                 <li key={p.name} data-aos="fade-up" data-aos-delay={i * 100} className="flex gap-3">

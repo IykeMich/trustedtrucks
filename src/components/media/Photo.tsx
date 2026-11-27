@@ -32,10 +32,11 @@ export function Photo({
   );
 }
 
-export function Credit({ photo, className = "" }: { photo: PhotoData; className?: string }) {
+// `label` is the translated word "Photo".
+export function Credit({ photo, label, className = "" }: { photo: PhotoData; label: string; className?: string }) {
   return (
     <p className={`text-[0.72rem] leading-snug ${className}`}>
-      {photo.caption}. Photo:{" "}
+      {photo.caption}. {label}:{" "}
       <a href={photo.source} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
         {photo.author}
       </a>

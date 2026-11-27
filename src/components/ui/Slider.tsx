@@ -5,11 +5,14 @@ import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import Fade from "embla-carousel-fade";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { fmt } from "@/i18n/format";
+import type { Dictionary } from "@/i18n/dictionaries/en";
 
 // Embla-based slider (the engine behind shadcn/ui Carousel). Keyboard: arrow keys when focused.
 export function Slider({
   children,
   label,
+  labels,
   slideClass = "basis-full",
   autoplay = 0,
   fade = false,
@@ -20,6 +23,7 @@ export function Slider({
 }: {
   children: ReactNode;
   label: string;
+  labels: Dictionary["common"]["slider"];
   slideClass?: string;
   autoplay?: number;
   fade?: boolean;
@@ -72,7 +76,7 @@ export function Slider({
       <div ref={ref} className="overflow-hidden">
         <div className="-ml-5 flex touch-pan-y">
           {items.map((child, i) => (
-            <div key={i} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${items.length}`} className={`min-w-0 shrink-0 grow-0 pl-5 ${slideClass}`}>
+            <div key={i} role="group" aria-roledescription="slide" aria-label={fmt(labels.slideOf, { n: i + 1, total: items.length })} className={`min-w-0 shrink-0 grow-0 pl-5 ${slideClass}`}>
               {child}
             </div>
           ))}
@@ -86,17 +90,17 @@ export function Slider({
                 key={i}
                 type="button"
                 onClick={() => api?.scrollTo(i)}
-                aria-label={`Go to slide ${i + 1}`}
+                aria-label={fmt(labels.goTo, { n: i + 1 })}
                 aria-current={i === index}
                 className={`h-2.5 rounded-full transition-all ${i === index ? "w-8 bg-amber" : `w-2.5 ${tone === "dark" ? "bg-paper/30" : "bg-ink/20"}`}`}
               />
             ))}
           </div>
           <div className="flex gap-2">
-            <button type="button" onClick={prev} aria-label="Previous slide" className={`grid h-12 w-12 place-items-center rounded-full border transition-colors ${btn}`}>
+            <button type="button" onClick={prev} aria-label={labels.prev} className={`grid h-12 w-12 place-items-center rounded-full border transition-colors ${btn}`}>
               <ChevronLeft size={20} aria-hidden="true" />
             </button>
-            <button type="button" onClick={next} aria-label="Next slide" className={`grid h-12 w-12 place-items-center rounded-full border transition-colors ${btn}`}>
+            <button type="button" onClick={next} aria-label={labels.next} className={`grid h-12 w-12 place-items-center rounded-full border transition-colors ${btn}`}>
               <ChevronRight size={20} aria-hidden="true" />
             </button>
           </div>

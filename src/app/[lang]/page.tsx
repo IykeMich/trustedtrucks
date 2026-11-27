@@ -15,24 +15,32 @@ import { PartnerGrid } from "@/components/sections/PartnerGrid";
 import { FaqSplit } from "@/components/sections/FaqSplit";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { AosInit } from "@/components/ui/AosInit";
+import { getI18n } from "@/i18n/server";
 
 // Each section uses a different composition on purpose (see DESIGN-NOTES.md §3).
-export default function Home() {
+export async function generateMetadata() {
+  const { alternates } = await getI18n();
+  return { alternates: alternates("/") };
+}
+
+// Client sections get only the text they render, as props.
+export default async function Home() {
+  const { t } = await getI18n();
   return (
     <>
-      <HeroSlider />
+      <HeroSlider t={t.hero} photoText={t.photos} sliderText={t.common.slider} />
       <IntroStatement />
       <ProblemSpread />
       <RecordStrip />
-      <NetworkExplorer />
+      <NetworkExplorer t={t.explorer} names={t.cities} />
       <AudienceMosaic />
-      <FreightWorkflow />
-      <VideoBand />
+      <FreightWorkflow t={t.workflow} photoText={t.photos} photoLabel={t.common.photo} />
+      <VideoBand t={t.video} />
       <Stories />
       <ScenicWindow />
       <PlatformDiagram />
       <Trust />
-      <Team />
+      <Team t={t.team} />
       <PartnerGrid />
       <FaqSplit />
       <FinalCta />

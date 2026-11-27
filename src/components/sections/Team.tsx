@@ -2,14 +2,15 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { team } from "@/content/demo";
+import type { Dictionary } from "@/i18n/dictionaries/en";
 import teamPhoto from "@/assets/people/team.jpg";
 
 // Horizontal position (% of photo width) of each person, left to right, matching `team` order.
 const spots = [13, 26.5, 43, 59, 73, 89];
 
 // Demo team: one AI-generated group photo of fictional people. Hovering a name (or a hotspot) spotlights that person.
-export function Team() {
+export function Team({ t }: { t: Dictionary["team"] }) {
+  const team = t.members;
   const [active, setActive] = useState<number | null>(null);
   const x = active === null ? 50 : spots[active];
 
@@ -17,17 +18,17 @@ export function Team() {
     <section aria-labelledby="team-title" className="bg-paper pt-24 md:pt-32">
       <div className="wrap grid gap-6 lg:grid-cols-12 lg:items-end">
         <h2 id="team-title" data-aos="fade-up" className="h2 lg:col-span-6">
-          The people behind the network.
+          {t.title}
         </h2>
         <div data-aos="fade-up" data-aos-delay="100" className="lg:col-span-5 lg:col-start-8">
-          <p className="text-ink/70">Dispatchers, engineers and finance people who have worked the road themselves. Point at anyone to meet them.</p>
-          <p className="mt-2 text-xs text-mut">Demo team: fictional people; AI-generated photo.</p>
+          <p className="text-ink/70">{t.body}</p>
+          <p className="mt-2 text-xs text-mut">{t.demo}</p>
         </div>
       </div>
 
       <div data-aos="mask-up" className="relative mt-12 overflow-hidden">
         <div className="relative aspect-[16/10] md:aspect-[16/8]">
-          <Image src={teamPhoto} alt="The TrustedTrucks demo team: six fictional colleagues standing in an office overlooking a truck depot (AI-generated)" fill sizes="100vw" placeholder="blur" className="object-cover" style={{ objectPosition: "50% 30%" }} />
+          <Image src={teamPhoto} alt={t.photoAlt} fill sizes="100vw" placeholder="blur" className="object-cover" style={{ objectPosition: "50% 30%" }} />
           {/* Spotlight: dims everyone except the active person */}
           <div
             className={`pointer-events-none absolute inset-0 ${active === null ? "opacity-0" : "opacity-100"}`}
