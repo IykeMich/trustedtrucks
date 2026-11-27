@@ -141,6 +141,8 @@ details[open] > :not(summary) { animation: drop-in 420ms cubic-bezier(0.16, 1, 0
 .is-active .slide-copy > *:nth-child(3) { animation-delay: 240ms; }
 .is-active .slide-copy > *:nth-child(4) { animation-delay: 360ms; }
 @keyframes slide-copy { to { opacity: 1; transform: none; } }
+.is-leaving .slide-copy > * { animation: slide-copy-out 600ms ease-in forwards; }
+@keyframes slide-copy-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-14px); } }
 
 @media (prefers-reduced-motion: reduce) {
   .kenburns, .marquee { animation: none; }
@@ -213,5 +215,5 @@ details[open] > :not(summary) { animation: drop-in 420ms cubic-bezier(0.16, 1, 0
 /* ---------- Details/summary (FAQ, deeper layers) ---------- */
 details > summary { list-style: none; cursor: pointer; }
 details > summary::-webkit-details-marker { display: none; }
-details[open] .chev { transform: rotate(45deg); }
+details[open]:not([data-closing]) .chev { transform: rotate(45deg); }
 .chev { transition: transform 200ms ease; }

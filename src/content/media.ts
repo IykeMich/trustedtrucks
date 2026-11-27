@@ -9,6 +9,7 @@ import hxSunrise from "@/assets/photos/hx-motorway-sunrise.jpg";
 import hxHub from "@/assets/photos/hx-truck-hub.jpg";
 import hxWarehouse from "@/assets/photos/hx-warehouse-loading.jpg";
 import hxEurope from "@/assets/photos/hx-europe-network.jpg";
+import driverCab from "@/assets/photos/wit-driver-cab.jpg";
 
 // Asset register (PRD §5). Wikimedia Commons photos: licence read from the Commons API
 // on 27 Nov 2026, downloaded at 1920px so next/image can serve resized AVIF/WebP locally.
@@ -109,7 +110,7 @@ export const photos = {
     licence: "Used for demo · permission not confirmed",
     licenceUrl: HX_PAGE,
     source: `${HX}Modern%20Articulated%20Truck%20in%20European%20Logistics%20Hub.png`,
-    placement: "Home · hero slide 3, intro chip, FAQ, workflow stage 2",
+    placement: "Home · hero slide 4, intro chip, FAQ, workflow stage 2",
   },
   hxWarehouse: {
     src: hxWarehouse,
@@ -129,6 +130,17 @@ export const photos = {
     licence: "Used for demo · permission not confirmed",
     licenceUrl: HX_PAGE,
     source: `${HX}European%20Freight%20Network%20Visualization.png`,
-    placement: "Home · hero slide 2",
+    placement: "Home · hero slide 3",
+  },
+  // Shown mirrored in the hero so the driver sits clear of the copy. Original 1200×628 (soft on very wide screens).
+  driverCab: {
+    src: driverCab,
+    alt: "A smiling woman truck driver in the driver’s seat of her cab, holding delivery paperwork",
+    caption: "Truck driver with delivery paperwork",
+    author: "Women In Trucking (blog image)",
+    licence: "Used for demo · permission not confirmed",
+    licenceUrl: "https://www.womenintrucking.org/blog/unlocking-the-secrets-to-driver-happiness",
+    source: "https://www.womenintrucking.org/hubfs/Happy-female-truck-driver-cab-1200x628.jpg",
+    placement: "Home · hero slide 2 (mirrored)",
   },
 } satisfies Record<string, Photo>;

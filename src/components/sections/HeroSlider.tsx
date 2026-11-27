@@ -9,7 +9,7 @@ import { ArrowDown, ArrowUpRight, ChevronLeft, ChevronRight, Package, Truck, Rou
 import { photos, type Photo } from "@/content/media";
 import { links } from "@/content/site";
 
-type Slide = { photo: Photo; position: string; tag: string; title: React.ReactNode; body: string };
+type Slide = { photo: Photo; position: string; mobilePosition?: string; flip?: boolean; tag: string; title: React.ReactNode; body: string };
 
 const slides: Slide[] = [
   {
@@ -22,6 +22,19 @@ const slides: Slide[] = [
       </>
     ),
     body: "TrustedTrucks connects the people, agreements and evidence behind every freight journey, from the first quotation to the final payment.",
+  },
+  {
+    photo: photos.driverCab,
+    position: "100% 40%",
+    mobilePosition: "39% 40%",
+    flip: true, // mirrored so the driver sits on the right, clear of the copy
+    tag: "For the people behind the wheel",
+    title: (
+      <>
+        You drive the load. <span className="text-amber">The record keeps up.</span>
+      </>
+    ),
+    body: "Proof of delivery, documents and exceptions are captured as the job happens, so the paperwork is finished when the drive is.",
   },
   {
     photo: photos.hxEurope,
@@ -55,12 +68,23 @@ const roles = [
 
 export function HeroSlider() {
   const [reduced] = useState(() => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  const [ref, api] = useEmblaCarousel({ loop: true, duration: 40 }, [Fade(), ...(reduced ? [] : [Autoplay({ delay: 7000, stopOnInteraction: false })])]);
+  const [ref, api] = useEmblaCarousel({ loop: true, duration: 55 }, [Fade(), ...(reduced ? [] : [Autoplay({ delay: 7000, stopOnInteraction: false })])]);
   const [index, setIndex] = useState(0);
+  // The outgoing slide keeps its zoom and fades its copy out while the cross-fade runs, instead of snapping.
+  // A list, so back-to-back changes don't cut an earlier fade short.
+  const [leaving, setLeaving] = useState<number[]>([]);
 
   useEffect(() => {
     if (!api) return;
-    const on = () => setIndex(api.selectedScrollSnap());
+    const on = () => {
+      const prev = api.previousScrollSnap();
+      const sel = api.selectedScrollSnap();
+      setLeaving((l) => [...l.filter((x) => x !== sel && x !== prev), prev]);
+      setTimeout(() => setLeaving((l) => l.filter((x) => x !== prev)), 2200); // outlasts the fade tail
+      setIndex(sel);
+      // Buttons/dots don't reset Embla's autoplay timer; without this it can fire right after a click (double jump).
+      api.plugins().autoplay?.reset();
+    };
     api.on("select", on);
     return () => {
       api.off("select", on);
@@ -73,13 +97,16 @@ export function HeroSlider() {
       <div ref={ref} className="overflow-hidden">
         <div className="flex">
           {slides.map((s, i) => (
-            <div key={i} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`} className={`relative min-w-0 shrink-0 grow-0 basis-full ${index === i ? "is-active" : ""}`}>
+            <div key={i} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`} className={`relative min-w-0 shrink-0 grow-0 basis-full ${index === i ? "is-active" : leaving.includes(i) ? "is-leaving" : ""}`}>
               <div className="relative flex min-h-[100svh] items-center overflow-hidden pb-56 pt-36 md:pb-48">
-                <div className={`absolute inset-0 ${index === i ? "kenburns" : ""}`}>
-                  <Image src={s.photo.src} alt={s.photo.alt} fill sizes="100vw" preload={i === 0} placeholder="blur" className="object-cover" style={{ objectPosition: s.position }} />
+                <div className={`absolute inset-0 ${index === i || leaving.includes(i) ? "kenburns" : ""}`}>
+                  <Image src={s.photo.src} alt={s.photo.alt} fill sizes="100vw" preload={i === 0} placeholder="blur" className={`object-cover [object-position:var(--pos-m)] md:[object-position:var(--pos)] ${s.flip ? "-scale-x-100" : ""}`} style={{ "--pos": s.position, "--pos-m": s.mobilePosition ?? s.position } as React.CSSProperties} />
                 </div>
                 <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(17,14,24,0.92)_0%,rgba(17,14,24,0.7)_42%,rgba(17,14,24,0.15)_80%)]" />
                 <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-night/90 to-transparent" />
+                {/* Edge fades keep the header and the side counter readable over bright photos. */}
+                <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-night/60 to-transparent" />
+                <div className="absolute inset-y-0 right-0 hidden w-48 bg-gradient-to-l from-night/60 to-transparent md:block" />
                 {/* Narrow screens put the photo's bright side behind the copy: darken a little more. */}
                 <div className="absolute inset-0 bg-night/40 md:hidden" />
                 <div className="slide-copy wrap relative">

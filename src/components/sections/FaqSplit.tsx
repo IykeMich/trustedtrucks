@@ -4,6 +4,7 @@ import { Headset, Plus } from "lucide-react";
 import { faqBasics } from "@/content/reference";
 import { photos } from "@/content/media";
 import { links } from "@/content/site";
+import { SmoothDetails } from "@/components/ui/SmoothDetails";
 
 const picks = [0, 3, 6, 7, 8, 5].map((i) => faqBasics[i]);
 
@@ -35,15 +36,19 @@ export function FaqSplit() {
           </div>
           <div className="mt-10 border-t-2 border-ink">
             {picks.map((f, i) => (
-              <details key={f.q} className="group border-b border-ink/15 open:bg-white" open={i === 0} data-aos="fade-up" data-aos-delay={i * 100}>
+              // AOS lives on the wrapper: its transition rules would otherwise override the background fade.
+              <div key={f.q} data-aos="fade-up" data-aos-delay={i * 100}>
+              {/* "Open" styling drops the moment a close starts (data-closing), not when the slide-up ends. */}
+              <SmoothDetails className="group border-b border-ink/15 transition-colors duration-300 [&[open]:not([data-closing])]:bg-white" open={i === 0}>
                 <summary className="flex items-center justify-between gap-4 px-6 py-5">
                   <span className="text-lg font-bold leading-snug">{f.q}</span>
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ink text-paper transition-colors group-open:bg-amber group-open:text-ink">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ink text-paper transition-colors duration-300 group-[[open]:not([data-closing])]:bg-amber group-[[open]:not([data-closing])]:text-ink">
                     <Plus className="chev" size={18} aria-hidden="true" />
                   </span>
                 </summary>
                 <p className="px-6 pb-6 leading-relaxed text-ink/75">{f.a}</p>
-              </details>
+              </SmoothDetails>
+              </div>
             ))}
           </div>
           <Link href="/faq" className="link-arrow mt-8">

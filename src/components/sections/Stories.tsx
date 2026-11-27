@@ -26,13 +26,15 @@ function StoryCard({ s }: { s: Story }) {
         fill
         sizes="(min-width:1024px) 30vw, (min-width:640px) 48vw, 85vw"
         placeholder="blur"
+        loading="eager" // off-screen slides would otherwise load mid-slide and pop in
         className="-z-10 object-cover transition-transform duration-[900ms] ease-out group-hover:scale-110 group-focus:scale-110"
       />
       {/* Resting gradient for the name block */}
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-night/95 via-night/30 to-transparent" />
       {/* Amber line that sweeps across on hover */}
       <span className="absolute inset-x-0 top-0 z-10 h-1.5 origin-left scale-x-0 bg-amber transition-transform duration-500 group-hover:scale-x-100 group-focus:scale-x-100" aria-hidden="true" />
-      <span className="absolute left-5 top-5 z-10 bg-paper px-3 py-1 text-xs font-bold uppercase tracking-wider text-ink">{s.tag}</span>
+      {/* Tag steps aside when the story opens, so it never covers the quote */}
+      <span className="absolute left-5 top-5 z-10 bg-paper px-3 py-1 text-xs font-bold uppercase tracking-wider text-ink transition-opacity duration-300 group-hover:opacity-0 group-focus:opacity-0">{s.tag}</span>
 
       {/* Resting state: headline + name */}
       <div className="absolute inset-x-0 bottom-0 p-6 transition-all duration-500 group-hover:translate-y-6 group-hover:opacity-0 group-focus:translate-y-6 group-focus:opacity-0">
@@ -42,16 +44,17 @@ function StoryCard({ s }: { s: Story }) {
       </div>
 
       {/* Revealed state: violet panel slides up with the full quote and outcome */}
-      <div className="absolute inset-0 flex translate-y-full flex-col justify-end bg-gradient-to-t from-violet-ink via-violet/95 to-violet/80 p-6 transition-transform duration-500 ease-out group-hover:translate-y-0 group-focus:translate-y-0">
-        <Quote size={40} className="text-amber" aria-hidden="true" />
-        <p className="mt-4 text-[1.05rem] leading-relaxed">{s.quote}</p>
+      {/* overflow-y-auto + mt-auto: bottom-aligned when it fits, scrollable (not clipped at the top) when it doesn't */}
+      <div className="absolute inset-0 flex translate-y-full flex-col overflow-y-auto bg-gradient-to-t from-violet-ink via-violet/95 to-violet/80 p-5 sm:p-6 transition-transform duration-500 ease-out group-hover:translate-y-0 group-focus:translate-y-0">
+        <Quote size={40} className="mt-auto h-8 w-8 shrink-0 text-amber sm:h-10 sm:w-10" aria-hidden="true" />
+        <p className="mt-3 text-[0.95rem] leading-relaxed sm:mt-4 sm:text-[1.05rem]">{s.quote}</p>
         {s.metric && (
-          <p className="mt-6 border-l-4 border-amber pl-4">
-            <span className="block font-display text-4xl font-bold leading-none text-amber">{s.metric.value}</span>
+          <p className="mt-4 border-l-4 border-amber pl-4 sm:mt-6">
+            <span className="block font-display text-3xl sm:text-4xl font-bold leading-none text-amber">{s.metric.value}</span>
             <span className="text-sm text-paper/85">{s.metric.label}</span>
           </p>
         )}
-        <p className="mt-6 flex items-center justify-between border-t border-paper/25 pt-4">
+        <p className="mt-4 flex items-center justify-between gap-3 border-t border-paper/25 pt-3 sm:mt-6 sm:pt-4">
           <span>
             <span className="block font-bold">{s.name}</span>
             <span className="text-xs text-paper/75">{s.role}</span>

@@ -55,9 +55,10 @@ Testimonial portraits are AI-generated faces of people who don't exist as is the
 | E4 timber truck, Kropp | Bahnfrend, Wikimedia Commons | CC BY-SA 4.0 | Audiences: carriers |
 | Container stacks, Rotterdam | AgainErick, Wikimedia Commons | CC BY-SA 4.0 | Audiences: forwarders |
 | Motorway at sunrise | HelioTrax, AI-generated (heliotrax.com) | **Permission not confirmed**, demo only | Hero slide 1 |
-| Truck at logistics hub | HelioTrax, AI-generated | **Permission not confirmed**, demo only | Hero slide 3, intro, FAQ, workflow |
-| Europe network visualisation | HelioTrax, AI-generated | **Permission not confirmed**, demo only | Hero slide 2 |
+| Truck at logistics hub | HelioTrax, AI-generated | **Permission not confirmed**, demo only | Hero slide 4, intro, FAQ, workflow |
+| Europe network visualisation | HelioTrax, AI-generated | **Permission not confirmed**, demo only | Hero slide 3 |
 | Warehouse loading | HelioTrax, AI-generated | **Permission not confirmed**, demo only | Intro, forwarders, family story |
+| Truck driver with paperwork | Women In Trucking blog ([post](https://www.womenintrucking.org/blog/unlocking-the-secrets-to-driver-happiness)) | **Permission not confirmed**, demo only (likely licensed stock) | Hero slide 2, mirrored |
 | A40 motorway video | Kathinka Engels, Wikimedia Commons | CC BY 3.0 | Video band |
 | Team group photo | AI-generated with Figma AI, fictional people | Generated for this demo | Team |
 | Testimonial portraits (6) | AI-generated with Figma AI, fictional people | Generated for this demo | Testimonials |

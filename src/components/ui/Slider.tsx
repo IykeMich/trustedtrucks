@@ -33,7 +33,7 @@ export function Slider({
     ...(autoplay && !reduced ? [Autoplay({ delay: autoplay, stopOnInteraction: false, stopOnMouseEnter: true })] : []),
     ...(fade ? [Fade()] : []),
   ];
-  const [ref, api] = useEmblaCarousel({ loop, align: "start", duration: fade ? 30 : 28 }, plugins);
+  const [ref, api] = useEmblaCarousel({ loop, align: "start", duration: fade ? 30 : 45 }, plugins);
   const [index, setIndex] = useState(0);
   const [count, setCount] = useState(0);
 
