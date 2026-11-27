@@ -1,26 +1,217 @@
 @import "tailwindcss";
 
+/*
+  Brand tokens.
+  OFFICIAL = read from the live trustedtrucks.com stylesheet / logo (27 Nov 2026).
+  PROPOSED = new supporting tokens for this concept, derived from the official ones.
+*/
+@theme {
+  --color-ink: #16151b;      /* OFFICIAL --ink */
+  --color-ink-2: #201e28;    /* OFFICIAL --ink-2 */
+  --color-paper: #f4f2ed;    /* OFFICIAL --paper, theme-color */
+  --color-paper-2: #eae7e0;  /* OFFICIAL --paper-2 */
+  --color-mut: #6b6672;      /* OFFICIAL --mut (on light) */
+  --color-mut-dark: #aaa3b8; /* OFFICIAL --mut (on dark) */
+  --color-violet: #7850ce;   /* OFFICIAL --violet / --accent */
+  --color-lav: #cdb7f5;      /* OFFICIAL --lav */
+  --color-amber: #ffad00;    /* OFFICIAL logo dot / --amber */
+  --color-night: #110e18;    /* PROPOSED deep violet-black for technical sections */
+  --color-plum: #1e1630;     /* PROPOSED dark purple surface */
+  --color-plum-2: #2a2042;   /* PROPOSED raised plum */
+  --color-violet-ink: #5a3aa6; /* PROPOSED violet for small text on paper (AA+) */
+
+  --font-sans: var(--font-manrope), "Manrope", Arial, sans-serif;
+  --font-display: var(--font-barlow), "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, Menlo, monospace;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --gutter: clamp(1rem, 0.4rem + 2.6vw, 3rem);
+  --focus: var(--color-violet);
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
+
+/* AOS fade-left/right start elements offset sideways; clip so they never widen the page (mobile zoom-out). */
+main { overflow-x: clip; }
+
+::selection { background: var(--color-lav); color: var(--color-ink); }
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.on-dark { --focus: var(--color-amber); }
+
+/* ---------- Layout ---------- */
+.wrap {
+  width: 100%;
+  max-width: 1400px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ---------- Type ----------
+   Headings: Barlow Condensed (signage voice). Body: Manrope (brand). Taglines: short amber bar + violet caps. */
+.tagline {
+  display: inline-block; /* not flex: long labels must be able to wrap on small screens */
+  max-width: 100%;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-violet-ink);
+}
+.tagline::before { content: ""; display: inline-block; vertical-align: middle; width: 1.6rem; height: 3px; margin: -2px 0.6rem 0 0; background: var(--color-amber); border-radius: 2px; }
+.on-dark .tagline { color: var(--color-lav); }
+.eyebrow { font-weight: 700; font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.4; }
+.display, .h2, .h3 { font-family: var(--font-display); text-wrap: balance; }
+.display {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 0.92;
+  font-size: clamp(3rem, 1.4rem + 6vw, 7.4rem);
+}
+.h2 {
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1;
+  font-size: clamp(2.3rem, 1.4rem + 3vw, 4.1rem);
+}
+.h3 { font-weight: 600; line-height: 1.08; font-size: clamp(1.45rem, 1.2rem + 0.8vw, 1.95rem); }
+.lead { font-size: clamp(1.05rem, 0.98rem + 0.35vw, 1.22rem); line-height: 1.65; text-wrap: pretty; }
+p { text-wrap: pretty; }
+
+/* ---------- Surfaces ---------- */
+.card { background: #fff; border-radius: 0; box-shadow: 0 1px 0 rgba(22,21,27,0.05), 0 18px 40px -28px rgba(22,21,27,0.35); }
+.lift { transition: transform 300ms ease, box-shadow 300ms ease; }
+.lift:hover { transform: translateY(-6px); box-shadow: 0 1px 0 rgba(22,21,27,0.05), 0 30px 60px -30px rgba(22,21,27,0.45); }
+.zoom-img { transition: transform 900ms cubic-bezier(0.2,0.7,0.2,1); }
+.group:hover .zoom-img { transform: scale(1.06); }
+
+/* Hero Ken Burns, marquee, scroll reveal */
+.kenburns { animation: kenburns 14s ease-out both; }
+@keyframes kenburns { from { transform: scale(1.14); } to { transform: scale(1); } }
+.marquee { display: flex; width: max-content; animation: marquee var(--speed, 40s) linear infinite; }
+.marquee-wrap:hover .marquee { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+/* Custom AOS animations (the stock fade/zoom ones come from aos/dist/aos.css).
+   Scoped to .aos-init, which AOS adds on init, so content stays visible if JS never runs. */
+[data-aos="mask"].aos-init, [data-aos="mask-up"].aos-init { transition-property: clip-path; }
+[data-aos="mask"].aos-init:not(.aos-animate) { clip-path: inset(0 100% 0 0); }
+[data-aos="mask-up"].aos-init:not(.aos-animate) { clip-path: inset(100% 0 0 0); }
+[data-aos="mask"].aos-animate, [data-aos="mask-up"].aos-animate { clip-path: inset(0 0 0 0); }
+[data-aos="blur"].aos-init { transition-property: opacity, filter, transform; }
+[data-aos="blur"].aos-init:not(.aos-animate) { opacity: 0; filter: blur(12px); transform: translate3d(0, 24px, 0); }
+[data-aos="blur"].aos-animate { opacity: 1; filter: none; transform: none; }
+
+/* Dropdown content eases in when a <details> opens. */
+details[open] > :not(summary) { animation: drop-in 420ms cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes drop-in { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+/* Mobile menu items slide in. */
+#mobile-menu:not([hidden]) li { animation: menu-in 500ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+#mobile-menu:not([hidden]) li:nth-child(2) { animation-delay: 50ms; }
+#mobile-menu:not([hidden]) li:nth-child(3) { animation-delay: 100ms; }
+#mobile-menu:not([hidden]) li:nth-child(4) { animation-delay: 150ms; }
+#mobile-menu:not([hidden]) li:nth-child(5) { animation-delay: 200ms; }
+#mobile-menu:not([hidden]) li:nth-child(6) { animation-delay: 250ms; }
+@keyframes menu-in { from { opacity: 0; transform: translateX(32px); } to { opacity: 1; transform: none; } }
+/* Hero slide copy rises in each time a slide becomes active. */
+.slide-copy > * { opacity: 0; transform: translateY(30px); }
+.is-active .slide-copy > * { animation: slide-copy 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.is-active .slide-copy > *:nth-child(2) { animation-delay: 120ms; }
+.is-active .slide-copy > *:nth-child(3) { animation-delay: 240ms; }
+.is-active .slide-copy > *:nth-child(4) { animation-delay: 360ms; }
+@keyframes slide-copy { to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .kenburns, .marquee { animation: none; }
+  details[open] > :not(summary), #mobile-menu:not([hidden]) li { animation: none; }
+  .slide-copy > * { opacity: 1; transform: none; animation: none !important; }
+}
+
+/* ---------- Controls ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0 1.35rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: -0.005em;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn-amber { background: var(--color-amber); color: var(--color-ink); }
+.btn-amber:hover { background: #ffc040; }
+.btn-ink { background: var(--color-ink); color: var(--color-paper); }
+.btn-ink:hover { background: var(--color-violet-ink); }
+.btn-line { border: 1px solid currentColor; }
+.btn-line:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  transition: text-decoration-color 160ms ease;
+}
+.link-arrow:hover { text-decoration-color: currentColor; }
+
+/* ---------- Map motion (CSS only, disabled under reduced motion) ---------- */
+.route-flow {
+  stroke-dasharray: 3 9;
+  animation: route-flow 2.4s linear infinite;
+}
+@keyframes route-flow { to { stroke-dashoffset: -24; } }
+
+.truck {
+  offset-rotate: 0deg;
+  animation: drive var(--dur, 11s) cubic-bezier(0.45, 0, 0.55, 1) var(--delay, 0s) infinite alternate;
+}
+@keyframes drive { from { offset-distance: 4%; } to { offset-distance: 96%; } }
+/* Without motion-path support the marker would sit at the SVG origin, so hide it. */
+@supports not (offset-path: path("M0 0")) { .truck { display: none; } }
+
+.node-pulse { transform-box: fill-box; transform-origin: center; animation: pulse 3.2s ease-out infinite; }
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(3.2); opacity: 0; }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .route-flow, .node-pulse { animation: none; }
+  .truck { animation: none; offset-distance: 62%; }
+  .node-pulse { opacity: 0; }
+}
+
+/* ---------- Details/summary (FAQ, deeper layers) ---------- */
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] .chev { transform: rotate(45deg); }
+.chev { transition: transform 200ms ease; }
