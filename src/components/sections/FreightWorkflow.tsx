@@ -58,8 +58,8 @@ export function FreightWorkflow({ t, photoText, photoLabel }: { t: Dictionary["w
         ))}
         {/* Controlled overlay: deep plum behind the copy, opening slightly towards the record card. */}
         <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(30,22,48,0.96)_0%,rgba(30,22,48,0.86)_45%,rgba(30,22,48,0.62)_100%)]" />
-        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-plum to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-plum to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-40 bg-linear-to-b from-plum to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-plum to-transparent" />
       </div>
       <div className="wrap">
         <div data-aos="fade-up" className="grid gap-8 lg:grid-cols-12">
@@ -71,14 +71,17 @@ export function FreightWorkflow({ t, photoText, photoLabel }: { t: Dictionary["w
         </div>
 
         {/* Route line: the tabs sit on it; the amber dot marks where the load is. */}
-        <div data-aos="fade" data-aos-delay="150" className="relative mt-20">
+        {/* --r = half a step circle (h-10 → 20px, sm:h-12 → 24px); used to centre the truck on the first and last circles. */}
+        <div data-aos="fade" data-aos-delay="150" className="relative mt-20 [--r:20px] sm:[--r:24px]">
           {/* The road: asphalt band with lane markings; the truck drives to the selected stage. */}
-          <div className="absolute inset-x-0 top-[13px] h-3.5 bg-night sm:top-[17px]" aria-hidden="true">
+          <div className="absolute inset-x-0 top-3.25 h-3.5 bg-night sm:top-4.25" aria-hidden="true">
             <div className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-[repeating-linear-gradient(90deg,rgba(244,242,237,0.5)_0_14px,transparent_14px_28px)]" />
           </div>
           <div
             className="absolute -top-9 z-10 -translate-x-1/2 text-amber transition-[left] duration-700 ease-out motion-reduce:transition-none"
-            style={{ left: `calc(${(index / last) * 100}% + ${index === 0 ? 20 : index === last ? -20 : 0}px)` }}
+            // Truck position = centre of the selected circle. The first and last circles hug the edges (items-start /
+            // items-end); the others are centred in their grid cell, so step i sits at (i + 0.5) / steps of the width.
+            style={{ left: index === 0 ? "var(--r)" : index === last ? "calc(100% - var(--r))" : `${((index + 0.5) / workflow.length) * 100}%` }}
             aria-hidden="true"
           >
             <Truck size={30} strokeWidth={2.2} />
@@ -146,7 +149,7 @@ export function FreightWorkflow({ t, photoText, photoLabel }: { t: Dictionary["w
             </dl>
 
             <div className="mt-10 flex items-center gap-3">
-              <button type="button" onClick={() => select(index - 1)} disabled={index === 0} className="btn btn-line !px-4 text-paper disabled:opacity-30">
+              <button type="button" onClick={() => select(index - 1)} disabled={index === 0} className="btn btn-line px-4! text-paper disabled:opacity-30">
                 <ArrowLeft size={16} aria-hidden="true" />
                 <span className="sr-only">{t.prev}</span>
               </button>
